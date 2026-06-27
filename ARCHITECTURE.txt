@@ -1,0 +1,72 @@
+include/
+  order.hpp
+  trade.hpp
+  trade_listener.hpp
+  order_book.hpp
+  matching_engine.hpp
+
+src/
+  main.cpp
+  matching_engine.cpp
+  order_book.cpp
+
+benchmarks/
+  benchmark.cpp
+
+tests/
+  matching_engine_tests.cpp
+  smoke_tests.cpp
+
+outputs/
+  trades.log
+
+CMakeLists.txt
+README.md
+PROJECT_GUIDE.md
+
+
+main.cpp
+  runs a demo of the matching engine
+
+MatchingEngine
+  accepts orders
+  routes buy orders to matchBuyOrder
+  routes sell orders to matchSellOrder
+  records trades
+  handles cancel and modify
+
+OrderBookSide
+  generic book side used by buy and sell books
+  keeps price levels sorted
+  keeps same-price orders in arrival order
+  supports fast lookup by order ID
+
+BuyOrderBook
+  stores pending buy orders
+  highest price has priority
+
+SellOrderBook
+  stores pending sell orders
+  lowest price has priority
+
+Trade
+  stores one executed trade
+  contains buy order ID, sell order ID, price, quantity, and latency
+
+ITradeListener
+  receives immutable trade events
+  uses std::shared_ptr<const Trade>
+
+Async Trade Logger
+  writes completed trades to outputs/trades.log
+  runs on a background thread
+
+Benchmark
+  submits many generated orders
+  prints total orders, total trades, and average time per order
+
+Tests
+  verify matching
+  verify market orders
+  verify cancellation
+  verify trade event listeners
